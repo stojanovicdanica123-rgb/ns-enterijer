@@ -1,0 +1,546 @@
+/* NS Enterijer, stil "Zeleni salon" */
+:root {
+  --forest: #0e251f;
+  --forest-2: #13312a;
+  --forest-3: #1c4036;
+  --forest-line: rgba(239, 221, 155, 0.16);
+  --cream: #f4efe6;
+  --cream-2: #ebe3d4;
+  --gold: #eeb945;
+  --gold-soft: #efdd9b;
+  --gold-ink: #85601a;   /* zlatna za tekst na krem podlozi (kontrast 5:1) */
+  --ink: #15211d;
+  --ink-2: #4a554f;
+  --oak: #9a6d3f;
+
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --wrap: min(1200px, 100% - 2 * var(--gut));
+  --gut: clamp(20px, 4vw, 48px);
+  --r: 4px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* dimenzije salona (hero) */
+  --W: 100vw;
+  --H: 100svh;
+  --D: 2600px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--forest);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+
+.eyebrow {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.eyebrow--dark { color: var(--gold-ink); }
+
+/* ---------- Navigacija ---------- */
+.nav {
+  position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; z-index: 50;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  width: max-content; max-width: calc(100% - 24px);
+  height: 56px; padding: 0 6px 0 16px;
+  border-radius: 999px;
+  background: rgba(10, 28, 23, 0.62);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid var(--forest-line);
+  color: var(--cream);
+}
+.nav__brand {
+  display: inline-flex; align-items: center; gap: 10px; margin-right: 10px;
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.01em;
+  text-decoration: none; white-space: nowrap;
+}
+.nav__brand img { width: 22px; height: auto; }
+.nav__links { display: flex; gap: 2px; }
+.nav__links a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px;
+  border-radius: 999px; font-size: 0.875rem; text-decoration: none; opacity: 0.85;
+  transition: opacity 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.nav__links a:hover { opacity: 1; background: rgba(239, 221, 155, 0.08); }
+.nav__call {
+  display: inline-flex; align-items: center; gap: 8px; margin-left: 6px;
+  height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.875rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color 0.3s var(--ease);
+}
+.nav__call:hover { background: var(--gold-soft); }
+.nav__call svg { width: 16px; height: 16px; fill: currentColor; }
+.nav__menu {
+  display: none; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: var(--cream); cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+.nav__menu:hover, .nav__menu[aria-expanded="true"] { background: rgba(239, 221, 155, 0.1); }
+.nav__menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ---------- Dugmad i linkovi ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 0 26px; border-radius: 999px;
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.15s var(--ease);
+}
+.btn--gold { background: var(--gold); color: var(--ink); box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6); }
+.btn--gold:hover { background: var(--gold-soft); }
+.btn__arrow { display: inline-block; transition: transform 0.35s var(--ease); }
+.btn:hover .btn__arrow { transform: translateX(4px); }
+
+.link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  color: var(--gold-ink); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  transition: color 0.3s var(--ease);
+}
+.link:hover { color: var(--ink); }
+.link--light { color: var(--gold); }
+.link--light:hover { color: var(--gold-soft); }
+
+/* ---------- HERO: zeleni salon ---------- */
+.salon { position: relative; height: 100svh; background: var(--forest); }
+.salon__stage {
+  position: relative; height: 100svh; overflow: hidden;
+  color: var(--cream);
+}
+
+.hall {
+  position: absolute; inset: 0;
+  perspective: 800px;
+  perspective-origin: 50% 46%;
+  background: #08170f;
+}
+.scene {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.plane { position: absolute; left: 50%; top: 50%; backface-visibility: visible; }
+
+/* ---- Zidovi: zeleni malter, boiserie paneli, mesingana lajsna, hrastova lamperija, sokla ---- */
+.plane--wall {
+  --boiserie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 1000' preserveAspectRatio='none'%3E%3Crect x='36' y='98' width='348' height='556' fill='rgba(0,0,0,0.12)'/%3E%3Crect x='34' y='96' width='352' height='560' fill='none' stroke='rgba(239,221,155,0.28)' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3Crect x='41' y='104' width='338' height='544' fill='none' stroke='rgba(0,0,0,0.5)' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3Crect x='44' y='107' width='332' height='538' fill='none' stroke='rgba(239,221,155,0.12)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-color: #143529;
+}
+.plane--left, .plane--right {
+  width: var(--D); height: var(--H);
+  background-image:
+    var(--depth),
+    linear-gradient(to bottom, rgba(3, 9, 7, 0.55), transparent 9%, transparent 86%, rgba(3, 9, 7, 0.5)),
+    radial-gradient(ellipse 46% 52% at 50% 3%, rgba(255, 228, 168, 0.30), rgba(255, 228, 168, 0.08) 55%, transparent 75%),
+    linear-gradient(to bottom, #07130f 0 1.1%, rgba(239, 221, 155, 0.45) 1.1% 1.5%, #1b4135 1.5% 3.2%, rgba(0, 0, 0, 0.45) 3.2%, transparent 6%, transparent 69.2%, rgba(238, 185, 69, 0.85) 69.2% 69.7%, rgba(0, 0, 0, 0.5) 69.7% 70%, transparent 70%),
+    var(--boiserie),
+    url("../assets/img/tex-malter.jpg");
+  background-size: 100% 100%, 100% 100%, 420px 100%, 100% 100%, 420px 100%, 512px 512px;
+  background-repeat: no-repeat, no-repeat, repeat-x, no-repeat, repeat-x, repeat;
+}
+/* levi zid: lokalna leva ivica je blizu kamere; desni obrnuto */
+.plane--left { --depth: linear-gradient(90deg, rgba(2, 8, 6, 0.55), transparent 16%, transparent 62%, rgba(3, 10, 8, 0.5)); }
+.plane--right { --depth: linear-gradient(270deg, rgba(2, 8, 6, 0.55), transparent 16%, transparent 62%, rgba(3, 10, 8, 0.5)); }
+.plane--left { transform: translate(-50%, -50%) translate3d(calc(var(--W) * -0.5), 0, calc(var(--D) * -0.5)) rotateY(90deg); }
+.plane--right { transform: translate(-50%, -50%) translate3d(calc(var(--W) * 0.5), 0, calc(var(--D) * -0.5)) rotateY(-90deg); }
+
+/* lamperija (hrast) i sokla, zajedničke za sve zidove */
+.plane--wall::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4.5%; height: 25.5%;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 14%, transparent 80%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(90deg, transparent 0 138px, rgba(20, 10, 2, 0.45) 138px 140px, rgba(255, 220, 170, 0.08) 140px 141px),
+    linear-gradient(rgba(40, 20, 4, 0.32), rgba(40, 20, 4, 0.32)),
+    url("../assets/img/tex-hrast.webp") 0 0 / 760px auto;
+}
+.plane--wall::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5%; z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(239, 221, 155, 0.4) 0 2px, rgba(26, 14, 4, 0.5) 2px, rgba(26, 14, 4, 0.35)),
+    url("../assets/img/tex-hrast.webp") 0 0 / 760px auto;
+}
+
+/* ---- Pod: pravi hrast, sjaj po sredini, svetlo ispod krovnog prozora, senke uz zidove ---- */
+.plane--floor {
+  width: var(--W); height: var(--D);
+  background-image:
+    linear-gradient(to bottom, rgba(5, 12, 9, 0.32), transparent 28%, transparent 85%, rgba(5, 12, 9, 0.3)),
+    linear-gradient(90deg, rgba(4, 9, 7, 0.75), rgba(4, 9, 7, 0.2) 7%, transparent 16%, transparent 84%, rgba(4, 9, 7, 0.2) 93%, rgba(4, 9, 7, 0.75)),
+    linear-gradient(90deg, transparent 30%, rgba(255, 236, 200, 0.13) 50%, transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0 120px, rgba(255, 226, 170, 0.07) 170px, transparent 240px),
+    linear-gradient(rgba(30, 16, 4, 0.18), rgba(30, 16, 4, 0.18)),
+    url("../assets/img/tex-hrast.webp");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 1500px auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 50% 0;
+  transform: translate(-50%, -50%) translate3d(0, calc(var(--H) * 0.5), calc(var(--D) * -0.5)) rotateX(90deg);
+}
+
+/* ---- Plafon: tamni malter, krovni prozor sa prečkama, skrivena svetla uz ivice ---- */
+.plane--ceil {
+  width: var(--W); height: var(--D);
+  background-image:
+    linear-gradient(90deg, rgba(255, 226, 170, 0.45) 0, rgba(255, 226, 170, 0.12) 1.2%, transparent 3%, transparent 97%, rgba(255, 226, 170, 0.12) 98.8%, rgba(255, 226, 170, 0.45) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 250px, #0a1a15 250px 268px),
+    linear-gradient(90deg, transparent 33%, rgba(0, 0, 0, 0.6) 33% 34%, rgba(232, 214, 170, 0.22) 34.5%, rgba(246, 230, 190, 0.42) 50%, rgba(232, 214, 170, 0.22) 65.5%, rgba(0, 0, 0, 0.6) 66% 67%, transparent 67%),
+    linear-gradient(rgba(5, 14, 11, 0.72), rgba(5, 14, 11, 0.72)),
+    url("../assets/img/tex-malter.jpg");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  transform: translate(-50%, -50%) translate3d(0, calc(var(--H) * -0.5), calc(var(--D) * -0.5)) rotateX(-90deg);
+}
+
+/* ---- Zadnji zid: reflektori iznad ramova ---- */
+.plane--back {
+  width: var(--W); height: var(--H);
+  display: grid; place-items: center;
+  background-image:
+    linear-gradient(to bottom, rgba(3, 9, 7, 0.55), transparent 9%, transparent 86%, rgba(3, 9, 7, 0.5)),
+    linear-gradient(90deg, rgba(3, 9, 7, 0.5), transparent 8%, transparent 92%, rgba(3, 9, 7, 0.5)),
+    radial-gradient(ellipse 15% 55% at 19% 0%, rgba(255, 232, 180, 0.32), transparent 75%),
+    radial-gradient(ellipse 19% 58% at 50% 0%, rgba(255, 232, 180, 0.36), transparent 75%),
+    radial-gradient(ellipse 15% 55% at 81% 0%, rgba(255, 232, 180, 0.32), transparent 75%),
+    linear-gradient(to bottom, #07130f 0 1.1%, rgba(239, 221, 155, 0.45) 1.1% 1.5%, #1b4135 1.5% 3.2%, rgba(0, 0, 0, 0.45) 3.2%, transparent 6%, transparent 69.2%, rgba(238, 185, 69, 0.85) 69.2% 69.7%, rgba(0, 0, 0, 0.5) 69.7% 70%, transparent 70%),
+    url("../assets/img/tex-malter.jpg");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 512px 512px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  transform: translate(-50%, -50%) translate3d(0, 0, calc(var(--D) * -1));
+}
+.plane--back .frames { position: relative; z-index: 2; }
+
+.frames {
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 4.5%; width: 86%;
+  transform: translateY(-11%);
+}
+.frame { margin: 0; flex: 0 1 26%; }
+.frame--mid { flex-basis: 34%; }
+.frame__mat {
+  padding: 7%; background: var(--cream);
+  border: 3px solid #b88a2c;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.frame__mat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.frame--mid .frame__mat img { aspect-ratio: 16 / 10; }
+.frame__label {
+  display: inline-block; margin-top: 14px; padding: 8px 12px;
+  background: #f1ebde; color: var(--ink);
+  font-size: clamp(10px, 1vw, 14px); line-height: 1.25;
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+}
+.frame__label b { display: block; font-family: var(--serif); font-size: 1.35em; font-weight: 600; }
+.frame__label span { opacity: 0.75; }
+.frame__label small { display: block; margin-top: 2px; font-size: 0.8em; color: var(--gold-ink); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.shafts {
+  position: absolute; inset: -20% -10%;
+  pointer-events: none; opacity: 0;
+  background:
+    linear-gradient(105deg, transparent 30%, rgba(239, 221, 155, 0.10) 36%, transparent 42%),
+    linear-gradient(105deg, transparent 48%, rgba(239, 221, 155, 0.08) 53%, transparent 58%),
+    linear-gradient(105deg, transparent 62%, rgba(239, 221, 155, 0.06) 66%, transparent 70%);
+  mix-blend-mode: screen;
+}
+.haze {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40% 34% at 50% 46%, rgba(255, 236, 200, 0.07), transparent 70%);
+}
+.grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(4, 12, 9, 0.65) 100%);
+}
+
+/* klizna vrata */
+.doors { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.door {
+  position: relative; flex: 1 1 50%; height: 100%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 46px, rgba(0, 0, 0, 0.22) 46px 48px, rgba(255, 255, 255, 0.025) 48px 50px),
+    radial-gradient(140% 100% at 50% 20%, #1a3f34 0%, #10291f 60%, #0b1f19 100%);
+  will-change: transform;
+}
+.door--l { box-shadow: inset -1px 0 0 rgba(239, 221, 155, 0.25); }
+.door--r { box-shadow: inset 1px 0 0 rgba(239, 221, 155, 0.25); }
+.door__handle {
+  position: absolute; top: 50%; width: 6px; height: 34%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #a87b26, #f3dfa0 45%, #c8942f);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.door--l .door__handle { left: clamp(18px, 3vw, 40px); }
+.door--r .door__handle { right: clamp(18px, 3vw, 40px); }
+
+/* tekst hero sekcije */
+.intro {
+  position: absolute; z-index: 5;
+  left: var(--gut); right: var(--gut); top: 50%;
+  transform: translateY(-46%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.intro__title {
+  margin-top: 18px;
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(2.7rem, 7.4vw, 6.6rem);
+  line-height: 0.98; letter-spacing: -0.015em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.intro__title em { font-style: italic; color: var(--gold-soft); }
+.intro__sub {
+  max-width: 34em; margin: 22px 0 30px;
+  font-size: clamp(1rem, 1.3vw, 1.12rem); color: rgba(244, 239, 230, 0.86);
+}
+.intro__cols {
+  position: absolute; z-index: 5; left: var(--gut); right: var(--gut); bottom: 30px;
+  display: flex; justify-content: space-between; gap: 24px;
+  font-size: 0.875rem; color: rgba(244, 239, 230, 0.75);
+}
+.intro__cols p { max-width: 24em; }
+.intro__cities { text-align: right; }
+
+.hint {
+  position: absolute; z-index: 5; left: 50%; bottom: 30px;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244, 239, 230, 0.6);
+}
+.hint span { width: 1px; height: 38px; background: linear-gradient(var(--gold), transparent); transform-origin: top; animation: hint 2.2s var(--ease) infinite; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* bez animacije (ili bez JS): vrata ostaju zatvorena, salon se ne prikazuje */
+.no-motion .hall { display: none; }
+
+/* ---------- Sekcije ---------- */
+.sec { padding: clamp(80px, 11vw, 150px) 0; }
+.sec--cream { background: var(--cream); color: var(--ink); }
+.sec--forest { background: var(--forest); color: var(--cream); }
+.sec__head { margin-bottom: clamp(36px, 5vw, 64px); max-width: 640px; }
+.sec__head--row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: none; }
+.sec__title {
+  margin-top: 14px;
+  font-family: var(--serif); font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.01em;
+}
+.sec__lead { margin-top: 18px; font-size: 1.07rem; color: var(--ink-2); }
+
+/* tabovi */
+.tabs { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: clamp(24px, 4vw, 64px); }
+.tabs__list { display: flex; flex-direction: column; border-top: 1px solid rgba(21, 33, 29, 0.14); }
+.tabs__list button {
+  display: flex; align-items: baseline; gap: 14px;
+  min-height: 52px; padding: 12px 4px;
+  border: 0; border-bottom: 1px solid rgba(21, 33, 29, 0.14);
+  background: none; color: var(--ink-2); cursor: pointer; text-align: left;
+  font: 500 1.05rem/1.2 var(--sans);
+  transition: color 0.3s var(--ease);
+}
+.tabs__list button i { font-style: normal; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gold-ink); }
+.tabs__list button:hover { color: var(--ink); }
+.tabs__list button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.tabs__list button[aria-selected="true"]::after {
+  content: ""; margin-left: auto; align-self: center;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
+
+.panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 3.5vw, 48px); align-items: center; }
+.panel[hidden] { display: none; }
+.panel__media { position: relative; overflow: hidden; border-radius: var(--r); background: var(--cream-2); aspect-ratio: 4 / 5; }
+.panel__media img { width: 100%; height: 100%; object-fit: cover; }
+.panel__media--empty { display: grid; place-items: center; text-align: center; color: var(--ink-2); border: 1px dashed rgba(21, 33, 29, 0.3); }
+.panel__text h3 { font-family: var(--serif); font-size: clamp(2rem, 3.2vw, 2.7rem); line-height: 1.05; }
+.panel__text p { margin: 16px 0 26px; color: var(--ink-2); font-size: 1.05rem; }
+
+.tag {
+  position: absolute; left: 12px; bottom: 12px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(14, 37, 31, 0.78); color: var(--cream);
+  font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* radovi */
+.works { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(180px, 19vw, 270px); gap: clamp(10px, 1.4vw, 18px); }
+.work { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); background: var(--forest-2); }
+.work--tall { grid-row: span 2; }
+.work img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.work:hover img { transform: scale(1.04); }
+.work figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(transparent, rgba(8, 22, 18, 0.78));
+  font-size: 0.85rem; color: var(--cream);
+}
+
+/* proces */
+.proces { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.proces__media { position: relative; overflow: hidden; border-radius: var(--r); aspect-ratio: 4 / 5; }
+.proces__media img { width: 100%; height: 100%; object-fit: cover; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(21, 33, 29, 0.14); }
+.steps li { display: flex; gap: 22px; padding: 24px 0; border-bottom: 1px solid rgba(21, 33, 29, 0.14); }
+.steps i { font-style: normal; font-family: var(--serif); font-size: 1.6rem; line-height: 1; color: var(--gold-ink); min-width: 2ch; }
+.steps h3 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; }
+.steps p { margin-top: 6px; color: var(--ink-2); }
+
+/* kontakt */
+.kontakt { text-align: center; background: radial-gradient(80% 70% at 50% 0%, #1c4036 0%, var(--forest) 70%); }
+.kontakt__inner { display: flex; flex-direction: column; align-items: center; }
+.kontakt__mark { width: 56px; margin-bottom: 26px; }
+.kontakt__title { margin-top: 14px; font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.05; }
+.kontakt__phone {
+  margin-top: 26px;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 9vw, 7rem); line-height: 1;
+  color: var(--gold); text-decoration: none; letter-spacing: -0.01em;
+  transition: color 0.3s var(--ease);
+}
+.kontakt__phone:hover { color: var(--gold-soft); }
+.kontakt__meta { display: flex; gap: 12px; margin-top: 26px; font-size: 1.02rem; }
+.kontakt__meta { align-items: center; }
+.kontakt__meta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; text-decoration: underline; text-decoration-color: var(--forest-line); text-underline-offset: 6px; transition: text-decoration-color 0.3s var(--ease); }
+.kontakt__meta a:hover { text-decoration-color: var(--gold); }
+.kontakt__cities { margin-top: 18px; color: rgba(244, 239, 230, 0.7); }
+
+/* footer */
+.footer { padding: 28px 0; background: #0a1c17; color: rgba(244, 239, 230, 0.65); font-size: 0.85rem; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: center; }
+.footer__brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 1.1rem; color: var(--cream); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .nav__menu { display: grid; order: 3; }
+  .nav__links {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 8px;
+    border-radius: 20px; border: 1px solid var(--forest-line);
+    background: rgba(10, 28, 23, 0.96);
+    visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+  .nav.is-open .nav__links { visibility: visible; opacity: 1; transform: none; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
+  .nav__links a { min-height: 48px; padding: 0 16px; font-size: 1rem; }
+  .tabs { grid-template-columns: 1fr; }
+  .tabs__list { flex-direction: row; overflow-x: auto; border-top: 0; scrollbar-width: none; gap: 6px; }
+  .tabs__list::-webkit-scrollbar { display: none; }
+  .tabs__list button { flex: 0 0 auto; border: 1px solid rgba(21, 33, 29, 0.16); border-radius: 999px; min-height: 44px; padding: 10px 16px; }
+  .tabs__list button[aria-selected="true"] { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+  .tabs__list button[aria-selected="true"]::after { display: none; }
+  .tabs__list button[aria-selected="true"] i { color: var(--gold); }
+  .panel { grid-template-columns: 1fr; }
+  .panel__media { aspect-ratio: 4 / 3; }
+  .proces { grid-template-columns: 1fr; }
+  .proces__media { aspect-ratio: 16 / 10; }
+  .works { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(160px, 42vw, 260px); }
+}
+@media (max-width: 640px) {
+  :root { --D: 2000px; }
+  .nav { height: 54px; padding-left: 14px; padding-right: 5px; }
+  .nav__brand { font-size: 1.15rem; }
+  .nav__call span { display: none; }
+  .nav__call { width: 44px; padding: 0; justify-content: center; }
+  .door__handle { top: 25%; height: 11%; }
+  .intro__cols { flex-direction: column; gap: 6px; bottom: 88px; text-align: center; }
+  .intro__cols p { max-width: none; }
+  .intro__cities { text-align: center; }
+  .sec__head--row { flex-direction: column; align-items: flex-start; }
+}
+/* uspravan ekran: širi salon, ramovi u nizu (kamera klizi od jednog do drugog) */
+@media (max-aspect-ratio: 4/5) {
+  :root { --W: 240vw; }
+  .frames { width: 85.83%; gap: 4.85%; transform: translateY(-12%); }
+  .frame, .frame--mid { flex: 0 0 30.1%; }
+  .frame__mat { padding: 6%; }
+  .frame__mat img, .frame--mid .frame__mat img { aspect-ratio: 4 / 5; }
+  .frame__label { font-size: 13px; margin-top: 14px; }
+}
+
+
+/* ---------- Telefon ---------- */
+/* stalno dugme za poziv na dnu ekrana */
+.mbar {
+  position: fixed; z-index: 45;
+  left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: none; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 0 20px; border-radius: 999px;
+  background: var(--gold); color: var(--ink);
+  font-size: 1rem; font-weight: 500; text-decoration: none;
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+  transform: translateY(calc(100% + 30px)); opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.mbar b { font-weight: 700; }
+.mbar svg { width: 18px; height: 18px; fill: currentColor; }
+.mbar.is-on { transform: none; opacity: 1; }
+
+/* pritisak umesto hovera na ekranima na dodir */
+@media (hover: none) {
+  .work:hover img { transform: none; }
+  .btn:hover .btn__arrow { transform: none; }
+  .btn--gold:hover { background: var(--gold); }
+  .btn:active, .nav__call:active, .mbar:active, .tabs__list button:active { transform: scale(0.97); }
+  .nav__call, .mbar, .tabs__list button { transition: transform 0.15s var(--ease), background-color 0.3s var(--ease); }
+}
+
+@media (max-width: 640px) {
+  .mbar { display: flex; }
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  /* hero: usluge su već u tabovima, ostaju samo gradovi */
+  .intro__cols p:first-child { display: none; }
+  .intro__cols { bottom: 84px; }
+  /* lakši efekti na telefonu */
+  .grain { display: none; }
+  .shafts { mix-blend-mode: normal; }
+  /* tabovi: vidi se da lista ide dalje udesno */
+  .tabs__list { scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; }
+  .tabs__list button { scroll-snap-align: start; }
+  .panel__text p { margin: 12px 0 18px; }
+  .sec { padding: 72px 0; }
+  .steps li { padding: 20px 0; gap: 16px; }
+}
+/* niski telefoni (npr. 375x667) */
+@media (max-width: 640px) and (max-height: 720px) {
+  .intro__title { font-size: 2.55rem; margin-top: 12px; }
+  .intro__sub { margin: 16px 0 22px; }
+  .intro__cols { bottom: 64px; }
+  .hint { bottom: 14px; }
+  .hint span { height: 26px; }
+}
+/* telefon položeno */
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro { top: calc(50% + 26px); }
+  .intro .eyebrow, .intro__cols, .hint { display: none; }
+  .intro__title { font-size: clamp(2rem, 9vh, 2.8rem); margin-top: 0; }
+  .intro__sub { margin: 10px 0 16px; font-size: 0.95rem; }
+  .frames { width: 58%; transform: translateY(-2%); }
+  .frame__label { margin-top: 8px; padding: 5px 8px; }
+  .nav { height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .hint { display: none; }
+}

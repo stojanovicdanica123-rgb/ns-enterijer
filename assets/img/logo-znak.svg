@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 62 374 456" role="img" aria-label="NS Enterijer znak">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3dfa0"/>
+      <stop offset=".45" stop-color="#eeb945"/>
+      <stop offset="1" stop-color="#c8942f"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <!-- krov -->
+    <polygon points="120,212 297,74 474,212 474,250 297,120 120,250"/>
+    <!-- N: leva noga, dijagonala, desna noga -->
+    <polygon points="165,244.25 205,214.25 205,466 165,448"/>
+    <polygon points="175,236.75 215,206.75 285,502 245,484"/>
+    <polygon points="245,184.25 285,154.25 285,502 245,484"/>
+    <!-- dve letvice -->
+    <polygon points="310,150.5 347,178.25 347,485 310,501.6"/>
+    <polygon points="395,214.25 432,242 432,446.7 395,463.4"/>
+  </g>
+</svg>
